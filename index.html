@@ -46,7 +46,7 @@
             <img src="icon.png" alt="SyriaPlay">
             <span>سوريا بلاي - SyriaPlay</span>
         </div>
-        <a href="https://t.me/SyriaplayStore" target="_blank" class="dl-store-btn">📥 تحميل المتجر v1.2</a>
+        <a href="https://t.me/SyriaplayStore" target="_blank" class="dl-store-btn">📥 تحميل المتجر</a>
     </div>
 
     <div class="hero">
@@ -112,7 +112,13 @@
             document.getElementById('wm-dev').innerText = app.dev || 'مطور موثوق';
             document.getElementById('wm-meta').innerText = `الإصدار ${app.version || '1.0'} • ${app.size || ''}`;
             document.getElementById('wm-desc').innerText = app.desc || '';
-            document.getElementById('wm-dl-link').href = app.downloadUrl || 'https://t.me';
+            const directUrl = app.downloadUrl || app.apkLink || 'https://t.me/SyriaplayStore';
+            const dlBtn = document.getElementById('wm-dl-link');
+            dlBtn.href = directUrl;
+            dlBtn.setAttribute('download', (app.packageName || app.name || 'app') + '.apk');
+            dlBtn.onclick = function() {
+                firebase.database().ref("syriaplay_apps/" + app.id + "/downloads").transaction(c => (c || 0) + 1);
+            };
             document.getElementById('web-modal').style.display = 'flex';
         }
 
