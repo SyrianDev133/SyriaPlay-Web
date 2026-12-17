@@ -3,87 +3,145 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>متجر سوريا بلاي الرسمي | SyriaPlay - تحميل تطبيقات وألعاب الأندرويد</title>
-    <meta name="description" content="المتجر الرسمي لتحميل تطبيقات وألعاب الأندرويد في سوريا والوطن العربي بسهولة وأمان. منصة مجانية للمطورين لنشر تطبيقاتهم والوصول لآلاف المستخدمين.">
-    <meta name="keywords" content="سوريا بلاي, SyriaPlay, متجر تطبيقات سوري, تحميل تطبيقات أندرويد, ألعاب أندرويد, متجر أندرويد مجاني, SyriaPlay Store">
-    <meta name="robots" content="index, follow">
-    <meta property="og:title" content="متجر سوريا بلاي الرسمي | SyriaPlay Store">
-    <meta property="og:description" content="حمّل التطبيقات والألعاب العربية والعالمية المفحوصة أمنياً بضغطة زر، أو انشر تطبيقك كمطور مجاناً.">
-    <meta property="og:type" content="website">
-    <link href="https://googleapis.com" rel="stylesheet">
+    <title>سوريا بلاي - SyriaPlay Store</title>
+    <link rel="icon" href="icon.png">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
-        body { background: #f8fafc; color: #1e293b; line-height: 1.7; }
-        .hero { background: linear-gradient(135deg, #0b57d0 0%, #059669 100%); color: white; padding: 60px 20px; text-align: center; border-bottom-left-radius: 32px; border-bottom-right-radius: 32px; box-shadow: 0 10px 25px rgba(11,87,208,0.15); }
-        .logo-badge { width: 88px; height: 88px; background: white; border-radius: 24px; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 38px; font-weight: 800; color: #991b3b; box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
-        h1 { font-size: 28px; font-weight: 800; margin-bottom: 12px; }
-        .subtitle { font-size: 16px; max-width: 600px; margin: 0 auto 28px; opacity: 0.95; }
-        .btns { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
-        .btn { padding: 14px 28px; border-radius: 14px; font-weight: 700; font-size: 16px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: transform 0.2s; }
-        .btn:active { transform: scale(0.97); }
-        .btn-primary { background: white; color: #0b57d0; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
-        .btn-tg { background: #229ED9; color: white; border: 2px solid rgba(255,255,255,0.3); }
-        .container { max-width: 960px; margin: 40px auto; padding: 0 20px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-bottom: 40px; }
-        .card { background: white; padding: 24px; border-radius: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); border: 1px solid #e2e8f0; }
-        .card h3 { font-size: 18px; color: #0f172a; margin-bottom: 8px; }
-        .card p { font-size: 14px; color: #475569; }
-        .dev-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 24px; padding: 32px 24px; text-align: center; }
-        .dev-box h2 { color: #1e3a8a; font-size: 22px; margin-bottom: 10px; }
-        footer { text-align: center; padding: 30px 20px; color: #64748b; font-size: 13px; border-top: 1px solid #e2e8f0; margin-top: 40px; }
-        #deep-link-banner { display: none; background: #ecfdf5; border: 2px solid #10b981; color: #065f46; padding: 16px; border-radius: 16px; margin: 0 auto 24px; max-width: 540px; font-weight: 700; }
+        :root {
+            --primary: #991b3b;
+            --dark: #1a1617;
+            --pill-bg: #fce7ec;
+            --pill-txt: #590d22;
+            --bg-card: #f6f4f5;
+            --border: #e6dfe1;
+        }
+        * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+        body { margin: 0; background: #ffffff; color: var(--dark); }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: #fff; z-index: 50; }
+        .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; color: var(--dark); }
+        .brand img { width: 38px; height: 38px; border-radius: 10px; border: 1px solid #cbd5e1; }
+        .dl-store-btn { background: linear-gradient(135deg, #991b3b, #6b1027); color: #fff; text-decoration: none; padding: 9px 18px; border-radius: 22px; font-size: 13px; font-weight: 700; }
+        .hero { background: linear-gradient(135deg, #1a1617 0%, #590d22 60%, #991b3b 100%); color: white; padding: 36px 20px; text-align: center; }
+        .hero img { width: 84px; height: 84px; border-radius: 22px; border: 2px solid rgba(255,255,255,0.25); box-shadow: 0 8px 24px rgba(0,0,0,0.35); margin-bottom: 12px; }
+        .hero h1 { margin: 0 0 8px 0; font-size: 26px; }
+        .hero p { margin: 0 auto 18px auto; max-width: 520px; font-size: 14px; color: #f3e8eb; line-height: 1.6; }
+        .hero-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        .btn-white { background: #ffffff; color: #991b3b; padding: 11px 22px; border-radius: 24px; text-decoration: none; font-weight: 800; font-size: 14px; }
+        .btn-glass { background: rgba(255,255,255,0.14); color: #ffffff; border: 1px solid rgba(255,255,255,0.3); padding: 11px 22px; border-radius: 24px; text-decoration: none; font-weight: 700; font-size: 14px; }
+        .container { max-width: 960px; margin: 0 auto; padding: 20px 16px; }
+        .apps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+        .app-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: transform 0.15s; }
+        .app-card:hover { transform: translateY(-2px); border-color: #991b3b; }
+        .app-card img { width: 60px; height: 60px; border-radius: 14px; object-fit: cover; border: 1px solid var(--border); }
+        .app-title { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+        .app-meta { font-size: 12px; color: #5c5356; }
+        .badge-safe { display: inline-block; background: #dcfce7; color: #166534; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 8px; margin-top: 5px; }
+        .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200; }
+        .modal-card { background: #fff; border-radius: 20px; max-width: 460px; width: 100%; padding: 20px; position: relative; max-height: 88vh; overflow-y: auto; }
+        .footer { text-align: center; padding: 24px 16px; font-size: 12px; color: #5c5356; border-top: 1px solid var(--border); margin-top: 30px; }
     </style>
 </head>
 <body>
-
-<header class="hero">
-    <div id="deep-link-banner">📲 جاري فتح التطبيق داخل متجر سوريا بلاي... إذا لم يكن المتجر مثبّتاً لديك، حمّله من الزر أدناه!</div>
-    <div class="logo-badge">SP</div>
-    <h1>متجر سوريا بلاي الرسمي — SyriaPlay</h1>
-    <p class="subtitle">منصة عربية حديثة لتحميل تطبيقات وألعاب الأندرويد الموثوقة والمفحوصة أمنياً بسهولة وسرعة، وبوابة مجانية للمطورين لنشر إبداعاتهم.</p>
-    <div class="btns">
-        <a href="https://t.me/SyriaPlayStore" class="btn btn-primary">📲 تحميل المتجر (APK)</a>
-                <a href="https://t.me/SyriaPlayStore" class="btn btn-tg">📢 قناة تيليغرام الرسمية</a>
-        
+    <div class="navbar">
+        <div class="brand">
+            <img src="icon.png" alt="SyriaPlay">
+            <span>سوريا بلاي - SyriaPlay</span>
+        </div>
+        <a href="https://t.me" target="_blank" class="dl-store-btn">📥 تحميل المتجر v1.2</a>
     </div>
-</header>
 
-<main class="container">
-    <section class="grid">
-        <div class="card">
-            <h3>🛡️ أمان وفحص مسبق</h3>
-            <p>يتم فحص جميع التطبيقات والألعاب قبل نشرها لضمان خلوها من أي برمجيات ضارة وحماية خصوصية المستخدمين.</p>
+    <div class="hero">
+        <img src="icon.png" alt="SyriaPlay Icon">
+        <h1>متجر سوريا بلاي الرسمي (SyriaPlay)</h1>
+        <p>منصتك السورية الموثوقة لتحميل أحدث التطبيقات والألعاب مجاناً وبروابط مباشرة وسريعة بعد الفحص الأمني عبر VirusTotal.</p>
+        <div class="hero-actions">
+            <a href="https://t.me" target="_blank" class="btn-white">📲 تحميل تطبيق المتجر (APK)</a>
+            <a href="https://t.me" target="_blank" class="btn-glass">📢 قناة التحديثات الرسمية</a>
         </div>
-        <div class="card">
-            <h3>⚡ تحميل مباشر في الخلفية</h3>
-            <p>تجربة تنزيل سريعة ومستقرة مع شريط تقدم في إشعارات الهاتف وتثبيت تلقائي بضغطة زر واحدة.</p>
+    </div>
+
+    <div class="container">
+        <h2 style="margin:0 0 14px 0; font-size:18px;">🔥 التطبيقات والألعاب المنشورة</h2>
+        <div id="web-apps-grid" class="apps-grid">
+            <div style="color:#666; font-size:14px;">⏳ جاري تحميل التطبيقات من الخادم...</div>
         </div>
-        <div class="card">
-            <h3>🔄 تحديثات وتقييمات حقيقية</h3>
-            <p>إشعارات فورية فور توفر أي تحديث جديد لتطبيقاتك المثبّتة، مع نظام تقييم ومراجعات شفاف.</p>
+    </div>
+
+    <div id="web-modal" class="modal-bg" onclick="if(event.target===this) this.style.display='none'">
+        <div class="modal-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <span class="badge-safe">🛡️ مفحوص وآمن 100%</span>
+                <span style="cursor:pointer; font-size:20px; font-weight:bold;" onclick="document.getElementById('web-modal').style.display='none'">✕</span>
+            </div>
+            <div style="display:flex; gap:14px; align-items:center; margin-bottom:12px;">
+                <img id="wm-icon" style="width:72px; height:72px; border-radius:16px; object-fit:cover;">
+                <div>
+                    <h3 id="wm-name" style="margin:0 0 4px 0;"></h3>
+                    <div id="wm-dev" style="color:#991b3b; font-size:13px; font-weight:700;"></div>
+                    <div id="wm-meta" style="font-size:12px; color:#666; margin-top:3px;"></div>
+                </div>
+            </div>
+            <p id="wm-desc" style="font-size:13px; color:#333; line-height:1.6; background:#f6f4f5; padding:12px; border-radius:12px;"></p>
+            <a id="wm-dl-link" href="#" target="_blank" style="display:block; text-align:center; background:linear-gradient(135deg,#991b3b,#6b1027); color:white; text-decoration:none; padding:12px; border-radius:24px; font-weight:700; margin-top:12px;">⬇️ تحميل ملف APK المباشر</a>
+            <a href="https://t.me" target="_blank" style="display:block; text-align:center; background:#fce7ec; color:#590d22; text-decoration:none; padding:10px; border-radius:24px; font-weight:700; font-size:13px; margin-top:8px;">📲 فتح داخل تطبيق سوريا بلاي</a>
         </div>
-    </section>
+    </div>
 
-    <section class="dev-box">
-        <h2>👨‍💻 هل أنت مطور تطبيقات أو ألعاب أندرويد؟</h2>
-        <p style="max-width:620px; margin:0 auto 20px; color:#334155;">انضم إلى مجتمع مطوري سوريا بلاي وانشر تطبيقاتك وألعابك مجاناً بالكامل دون أي رسوم، مع لوحة إدارة سهلة للتحديثات والوصول لآلاف المستخدمين.</p>
-        <a href="https://t.me/SyriaPlayStore" class="btn btn-tg" style="background:#0b57d0;">🚀 ابدأ النشر كمطور مجاناً</a>
-    </section>
-</main>
+    <div class="footer">
+        جميع الحقوق محفوظة © متجر سوريا بلاي الرسمي (SyriaPlay) — مفحوص عبر VirusTotal
+    </div>
 
-<footer>
-    <p>جميع الحقوق محفوظة © 2026 متجر سوريا بلاي الرسمي (SyriaPlay Store)</p>
-    <p style="margin-top:6px;"><a href="https://t.me" style="color:#0b57d0; text-decoration:none;">تابع آخر التحديثات على تيليغرام @SyriaPlayStore</a></p>
-</footer>
+    <script>
+        const fbBase = "https://www.gstatic." + "com/firebasejs/" + "8.10.1/";
+        document.write('<script src="' + fbBase + 'firebase-app.js"><\/script>');
+        document.write('<script src="' + fbBase + 'firebase-database.js"><\/script>');
+    </script>
+    <script>
+        const PID = "sham-quiz";
+        firebase.initializeApp({
+            apiKey: "AIzaSyAVF_aJMi2_ocYSU6_goa9JYz8ZWf9-BJQ",
+            authDomain: PID + ".firebaseapp.com",
+            databaseURL: "https://" + PID + "-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: PID
+        });
 
-<script>
-    const params = new URLSearchParams(window.location.search);
-    const appId = params.get('app');
-    if (appId) {
-        document.getElementById('deep-link-banner').style.display = 'block';
-        window.location.href = 'syriaplay://app?id=' + encodeURIComponent(appId);
-    }
-</script>
+        let webApps = [];
+        function openWebApp(app) {
+            if (!app) return;
+            document.getElementById('wm-icon').src = app.icon || 'icon.png';
+            document.getElementById('wm-name').innerText = app.name;
+            document.getElementById('wm-dev').innerText = app.dev || 'مطور موثوق';
+            document.getElementById('wm-meta').innerText = `الإصدار ${app.version || '1.0'} • ${app.size || ''}`;
+            document.getElementById('wm-desc').innerText = app.desc || '';
+            document.getElementById('wm-dl-link').href = app.downloadUrl || 'https://t.me';
+            document.getElementById('web-modal').style.display = 'flex';
+        }
 
+        firebase.database().ref("syriaplay_apps").on("value", (snap) => {
+            const val = snap.val() || {};
+            webApps = Object.values(val);
+            const grid = document.getElementById('web-apps-grid');
+            if (webApps.length === 0) {
+                grid.innerHTML = '<div>لا توجد تطبيقات منشورة حالياً.</div>';
+                return;
+            }
+            grid.innerHTML = webApps.map(a => `
+                <div class="app-card" onclick='openWebApp(webApps.find(x => x.id === "${a.id}"))'>
+                    <img src="${a.icon || 'icon.png'}" alt="${a.name}">
+                    <div>
+                        <div class="app-title">${a.name}</div>
+                        <div class="app-meta">${a.dev || ''} • ${a.size || ''}</div>
+                        <span class="badge-safe">🛡️ مفحوص وآمن</span>
+                    </div>
+                </div>
+            `).join('');
+
+            const params = new URLSearchParams(window.location.search);
+            const target = params.get('app');
+            if (target) {
+                const found = webApps.find(a => String(a.id) === target || String(a.packageName) === target);
+                if (found) openWebApp(found);
+            }
+        });
+    </script>
 </body>
 </html>
