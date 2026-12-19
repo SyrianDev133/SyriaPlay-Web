@@ -1,47 +1,103 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>سوريا بلاي - SyriaPlay | متجر تطبيقات وألعاب الأندرويد في سوريا والعالم العربي</title>
+    <meta name="application-name" content="سوريا بلاي - SyriaPlay">
+    <meta name="apple-mobile-web-app-title" content="SyriaPlay">
+    <meta name="theme-color" content="#9f1239">
     <meta name="description" content="متجر سوريا بلاي الرسمي (SyriaPlay Store) - المتجر السوري الأول لتحميل أحدث تطبيقات الأندرويد والألعاب الموثوقة والمفحوصة أمنياً (APK) مجاناً وبروابط مباشرة وسريعة في سوريا والوطن العربي، بديل جوجل بلاي.">
     <meta name="keywords" content="سوريا بلاي, SyriaPlay, SyriaPlay Store, متجر تطبيقات سوري, متجر ألعاب, سوريا تطبيقات, تحميل تطبيقات APK سوريا, بديل جوجل بلاي في سوريا, تنزيل ألعاب أندرويد مجانا, تطبيقات سورية, شام كاش, زاد المؤمن, bnsport, تحميل برامج أندرويد, متجر تطبيقات عربي, تحميل APK مباشر, ألعاب أندرويد بدون نت, تطبيقات خدمات سورية, Syrian App Store, Download APK Syria">
     <meta name="robots" content="index, follow">
+
+    <!-- وسوم الأيقونة الرسمية لمحركات البحث ومشاركة الروابط -->
+    <link rel="canonical" href="https://github.io">
+    <link rel="icon" type="image/png" sizes="512x512" href="icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon.png">
+    <link rel="shortcut icon" href="icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="icon.png">
     
-    <link rel="icon" href="icon.png">
+    <meta property="og:site_name" content="سوريا بلاي - SyriaPlay">
+    <meta property="og:title" content="سوريا بلاي - SyriaPlay | متجر التطبيقات والألعاب السوري">
+    <meta property="og:description" content="حمّل أحدث التطبيقات والألعاب المفحوصة أمنياً بروابط مباشرة وسريعة في سوريا.">
+    <meta property="og:image" content="https://github.io">
+    <meta property="og:url" content="https://github.io">
+    <meta property="og:type" content="website">
+
+    <!-- تعريف اسم الموقع الرسمي لـ Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "سوريا بلاي - SyriaPlay",
+      "alternateName": ["SyriaPlay", "SyriaPlay Store", "متجر سوريا بلاي"],
+      "url": "https://github.io"
+    }
+    </script>
+    <script>
+      (function(){
+        var base = 'https://' + 'syriandev133.github.io/SyriaPlay-Web/';
+        document.querySelectorAll('link[rel="canonical"], meta[property="og:url"]').forEach(el => el.setAttribute(el.tagName === 'LINK' ? 'href' : 'content', base));
+        var ogImg = document.querySelector('meta[property="og:image"]');
+        if (ogImg) ogImg.setAttribute('content', base + 'icon.png');
+        var ld = document.querySelector('script[type="application/ld+json"]');
+        if (ld) ld.textContent = ld.textContent.replace('https://' + 'github.io', base);
+      })();
+    </script>
     <style>
         :root {
-            --primary: #991b3b;
-            --dark: #1a1617;
-            --pill-bg: #fce7ec;
-            --pill-txt: #590d22;
-            --bg-card: #f6f4f5;
-            --border: #e6dfe1;
+            --bg-main: #f5f5f4;
+            --bg-card: #ffffff;
+            --bg-sub: #fafaf9;
+            --text-primary: #18181b;
+            --text-secondary: #52525b;
+            --border-light: #e4e4e7;
+            --primary: #9f1239;
+            --primary-dark: #881337;
+            --tint-soft: rgba(159, 18, 57, 0.08);
         }
-        * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-        body { margin: 0; background: #ffffff; color: var(--dark); }
-        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: #fff; z-index: 50; }
-        .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; color: var(--dark); }
-        .brand img { width: 38px; height: 38px; border-radius: 10px; border: 1px solid #cbd5e1; }
-        .dl-store-btn { background: linear-gradient(135deg, #991b3b, #6b1027); color: #fff; text-decoration: none; padding: 9px 18px; border-radius: 22px; font-size: 13px; font-weight: 700; }
-        .hero { background: linear-gradient(135deg, #1a1617 0%, #590d22 60%, #991b3b 100%); color: white; padding: 36px 20px; text-align: center; }
-        .hero img { width: 84px; height: 84px; border-radius: 22px; border: 2px solid rgba(255,255,255,0.25); box-shadow: 0 8px 24px rgba(0,0,0,0.35); margin-bottom: 12px; }
-        .hero h1 { margin: 0 0 8px 0; font-size: 26px; }
-        .hero p { margin: 0 auto 18px auto; max-width: 520px; font-size: 14px; color: #f3e8eb; line-height: 1.6; }
+        [data-theme="dark"] {
+            --bg-main: #111113;
+            --bg-card: #18181b;
+            --bg-sub: #202024;
+            --text-primary: #f4f4f5;
+            --text-secondary: #a1a1aa;
+            --border-light: #27272a;
+            --primary: #e11d48;
+            --primary-dark: #be123c;
+            --tint-soft: rgba(225, 29, 72, 0.14);
+        }
+        * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { margin: 0; background: var(--bg-main); color: var(--text-primary); transition: background 0.25s, color 0.25s; }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; border-bottom: 1px solid var(--border-light); position: sticky; top: 0; background: var(--bg-card); z-index: 50; }
+        .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; color: var(--text-primary); }
+        .brand img { width: 38px; height: 38px; border-radius: 11px; border: 1px solid var(--border-light); background: #0a0a0c; object-fit: cover; }
+        .nav-actions { display: flex; align-items: center; gap: 8px; }
+        .theme-btn { width: 36px; height: 36px; border-radius: 11px; border: 1px solid var(--border-light); background: var(--bg-sub); color: var(--text-primary); font-size: 15px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        .dl-store-btn { background: var(--primary); color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 14px; font-size: 13px; font-weight: 700; transition: opacity 0.2s; }
+        .dl-store-btn:hover { opacity: 0.9; }
+        .hero { background: var(--bg-card); border-bottom: 1px solid var(--border-light); padding: 34px 20px; text-align: center; }
+        .hero img { width: 88px; height: 88px; border-radius: 22px; border: 1.5px solid var(--border-light); box-shadow: 0 10px 28px rgba(0,0,0,0.28); margin-bottom: 14px; background: #0a0a0c; object-fit: cover; }
+        .hero h1 { margin: 0 0 8px 0; font-size: 24px; font-weight: 800; color: var(--text-primary); }
+        .hero p { margin: 0 auto 20px auto; max-width: 520px; font-size: 14px; color: var(--text-secondary); line-height: 1.65; }
         .hero-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-        .btn-white { background: #ffffff; color: #991b3b; padding: 11px 22px; border-radius: 24px; text-decoration: none; font-weight: 800; font-size: 14px; }
-        .btn-glass { background: rgba(255,255,255,0.14); color: #ffffff; border: 1px solid rgba(255,255,255,0.3); padding: 11px 22px; border-radius: 24px; text-decoration: none; font-weight: 700; font-size: 14px; }
-        .container { max-width: 960px; margin: 0 auto; padding: 20px 16px; }
-        .apps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
-        .app-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: transform 0.15s; }
-        .app-card:hover { transform: translateY(-2px); border-color: #991b3b; }
-        .app-card img { width: 60px; height: 60px; border-radius: 14px; object-fit: cover; border: 1px solid var(--border); }
-        .app-title { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
-        .app-meta { font-size: 12px; color: #5c5356; }
-        .badge-safe { display: inline-block; background: #dcfce7; color: #166534; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 8px; margin-top: 5px; }
-        .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200; }
-        .modal-card { background: #fff; border-radius: 20px; max-width: 460px; width: 100%; padding: 20px; position: relative; max-height: 88vh; overflow-y: auto; }
-        .footer { text-align: center; padding: 24px 16px; font-size: 12px; color: #5c5356; border-top: 1px solid var(--border); margin-top: 30px; }
+        .btn-primary { background: var(--primary); color: #ffffff; padding: 11px 22px; border-radius: 14px; text-decoration: none; font-weight: 800; font-size: 14px; }
+        .btn-outline { background: var(--bg-sub); color: var(--text-primary); border: 1px solid var(--border-light); padding: 11px 22px; border-radius: 14px; text-decoration: none; font-weight: 700; font-size: 14px; }
+        .container { max-width: 960px; margin: 0 auto; padding: 22px 16px; }
+        .apps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+        .app-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 16px; padding: 13px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: transform 0.15s, background 0.2s; }
+        .app-card:hover { transform: translateY(-2px); background: var(--tint-soft); }
+        .app-card img { width: 58px; height: 58px; border-radius: 14px; object-fit: cover; border: 1px solid var(--border-light); background: var(--bg-sub); }
+        .app-title { font-weight: 700; font-size: 15px; margin-bottom: 4px; color: var(--text-primary); }
+        .app-meta { font-size: 12px; color: var(--text-secondary); }
+        .badge-safe { display: inline-block; background: rgba(22, 163, 74, 0.14); color: #16a34a; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 8px; margin-top: 5px; }
+        .web-loader { width: 34px; height: 34px; border: 3px solid var(--border-light); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.75s linear infinite; margin: 24px auto; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200; }
+        .modal-card { background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-light); border-radius: 20px; max-width: 460px; width: 100%; padding: 20px; position: relative; max-height: 88vh; overflow-y: auto; }
+        .about-box { max-width: 960px; margin: 16px auto 0 auto; padding: 16px; background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 16px; font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
+        .footer { text-align: center; padding: 24px 16px; font-size: 12px; color: var(--text-secondary); border-top: 1px solid var(--border-light); margin-top: 30px; }
     </style>
 </head>
 <body>
@@ -50,7 +106,10 @@
             <img src="icon.png" alt="SyriaPlay">
             <span>سوريا بلاي - SyriaPlay</span>
         </div>
-        <a href="https://t.me/SyriaplayStore" target="_blank" class="dl-store-btn">📥 تحميل المتجر</a>
+        <div class="nav-actions">
+            <button class="theme-btn" id="web-theme-btn" onclick="toggleWebTheme()" title="تبديل المظهر">🌙</button>
+            <a href="https://t.me/SyriaPlayStore" target="_blank" class="dl-store-btn">📥 تحميل المتجر</a>
+        </div>
     </div>
 
     <div class="hero">
@@ -58,15 +117,15 @@
         <h1>متجر سوريا بلاي الرسمي (SyriaPlay)</h1>
         <p>منصتك السورية الموثوقة لتحميل أحدث التطبيقات والألعاب مجاناً وبروابط مباشرة وسريعة بعد الفحص الأمني عبر VirusTotal.</p>
         <div class="hero-actions">
-            <a href="https://t.me/SyriaplayStore" target="_blank" class="btn-white">📲 تحميل تطبيق المتجر (APK)</a>
-            <a href="https://t.me/SyriaplayStore" target="_blank" class="btn-glass">📢 قناة التحديثات الرسمية</a>
+            <a href="https://t.me/SyriaPlayStore" target="_blank" class="btn-primary">📲 تحميل تطبيق المتجر (APK)</a>
+            <a href="https://t.me/SyriaPlayStore" target="_blank" class="btn-outline">📢 قناة التحديثات الرسمية</a>
         </div>
     </div>
 
     <div class="container">
-        <h2 style="margin:0 0 14px 0; font-size:18px;">🔥 التطبيقات والألعاب المنشورة</h2>
+        <h2 style="margin:0 0 14px 0; font-size:17px; font-weight:800;">🔥 التطبيقات والألعاب المنشورة</h2>
         <div id="web-apps-grid" class="apps-grid">
-            <div style="color:#666; font-size:14px;">⏳ جاري تحميل التطبيقات من الخادم...</div>
+            <div class="web-loader"></div>
         </div>
     </div>
 
@@ -74,30 +133,45 @@
         <div class="modal-card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
                 <span class="badge-safe">🛡️ مفحوص وآمن 100%</span>
-                <span style="cursor:pointer; font-size:20px; font-weight:bold;" onclick="document.getElementById('web-modal').style.display='none'">✕</span>
+                <span style="cursor:pointer; font-size:20px; font-weight:bold; color:var(--text-secondary);" onclick="document.getElementById('web-modal').style.display='none'">✕</span>
             </div>
             <div style="display:flex; gap:14px; align-items:center; margin-bottom:12px;">
                 <img id="wm-icon" style="width:72px; height:72px; border-radius:16px; object-fit:cover;">
                 <div>
                     <h3 id="wm-name" style="margin:0 0 4px 0;"></h3>
-                    <div id="wm-dev" style="color:#991b3b; font-size:13px; font-weight:700;"></div>
-                    <div id="wm-meta" style="font-size:12px; color:#666; margin-top:3px;"></div>
+                    <div id="wm-dev" style="color:var(--primary); font-size:13px; font-weight:700;"></div>
+                    <div id="wm-meta" style="font-size:12px; color:var(--text-secondary); margin-top:3px;"></div>
                 </div>
             </div>
-            <p id="wm-desc" style="font-size:13px; color:#333; line-height:1.6; background:#f6f4f5; padding:12px; border-radius:12px;"></p>
-            <a id="wm-dl-link" href="#" target="_blank" style="display:block; text-align:center; background:linear-gradient(135deg,#991b3b,#6b1027); color:white; text-decoration:none; padding:12px; border-radius:24px; font-weight:700; margin-top:12px;">⬇️ تحميل ملف APK المباشر</a>
-            <a href="https://t.me/SyriaplayStore" target="_blank" style="display:block; text-align:center; background:#fce7ec; color:#590d22; text-decoration:none; padding:10px; border-radius:24px; font-weight:700; font-size:13px; margin-top:8px;">📲 فتح داخل تطبيق سوريا بلاي</a>
+            <p id="wm-desc" style="font-size:13px; color:var(--text-primary); line-height:1.6; background:var(--bg-sub); padding:12px; border-radius:12px; border:1px solid var(--border-light);"></p>
+            <a id="wm-dl-link" href="#" target="_blank" style="display:block; text-align:center; background:var(--primary); color:white; text-decoration:none; padding:12px; border-radius:14px; font-weight:700; margin-top:12px;">⬇️ تحميل ملف APK المباشر</a>
+            <a id="wm-tg-link" href="#" target="_blank" style="display:block; text-align:center; background:var(--tint-soft); color:var(--primary); text-decoration:none; padding:10px; border-radius:14px; font-weight:700; font-size:13px; margin-top:8px;">📲 فتح داخل تطبيق سوريا بلاي</a>
         </div>
     </div>
-    <div style="max-width:960px; margin:20px auto 0 auto; padding:16px; background:#f6f4f5; border-radius:14px; font-size:13px; color:#5c5356; line-height:1.7;">
+
+    <div class="about-box">
         <strong>عن متجر سوريا بلاي (SyriaPlay Store):</strong> أول متجر تطبيقات وألعاب أندرويد سوري وعربي مجاني يوفر تحميل ملفات APK الأصلية والمفحوصة أمنياً عبر VirusTotal بروابط مباشرة وسريعة كبديل عملي لمتجر Google Play في سوريا. يضم المتجر أشهر التطبيقات السورية والعربية مثل تطبيقات الخدمات، شام كاش، زاد المؤمن، bnsport، وأحدث ألعاب الأكشن والألغاز والرياضة.
     </div>
-    
+
     <div class="footer">
         جميع الحقوق محفوظة © متجر سوريا بلاي الرسمي (SyriaPlay) — مفحوص عبر VirusTotal
     </div>
 
     <script>
+        function applyWebTheme(t) {
+            document.documentElement.setAttribute('data-theme', t);
+            localStorage.setItem('sp_web_theme', t);
+            const b = document.getElementById('web-theme-btn');
+            if (b) b.innerText = t === 'dark' ? '☀️' : '🌙';
+        }
+        function toggleWebTheme() {
+            applyWebTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        }
+        applyWebTheme(localStorage.getItem('sp_web_theme') || 'light');
+
+        const TG_CHANNEL = 'https://' + 't.me/SyriaPlayStore';
+        document.getElementById('wm-tg-link').href = TG_CHANNEL;
+
         const fbBase = "https://www.gstatic." + "com/firebasejs/" + "8.10.1/";
         document.write('<script src="' + fbBase + 'firebase-app.js"><\/script>');
         document.write('<script src="' + fbBase + 'firebase-database.js"><\/script>');
@@ -119,7 +193,7 @@
             document.getElementById('wm-dev').innerText = app.dev || 'مطور موثوق';
             document.getElementById('wm-meta').innerText = `الإصدار ${app.version || '1.0'} • ${app.size || ''}`;
             document.getElementById('wm-desc').innerText = app.desc || '';
-            const directUrl = app.downloadUrl || app.apkLink || 'https://t.me/SyriaplayStore';
+            const directUrl = app.downloadUrl || app.apkLink || ('https://' + 't.me/SyriaPlayStore');
             const dlBtn = document.getElementById('wm-dl-link');
             dlBtn.href = directUrl;
             dlBtn.setAttribute('download', (app.packageName || app.name || 'app') + '.apk');
